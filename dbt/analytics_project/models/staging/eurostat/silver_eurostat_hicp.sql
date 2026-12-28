@@ -4,7 +4,7 @@
 with cleaned as (
     select
         geo                                     as country_code,
-        coicop,
+        coicop18                                as coicop,
         time                                    as time_period,
         try_cast(obs_value as double)           as inflation_rate_pct,
         dataset_code,
@@ -13,13 +13,14 @@ with cleaned as (
     where obs_value is not null
       and obs_value != ''
       and length(geo) = 2
+      and unit = 'RCH_A'
 )
 
 select
     country_code,
     coicop                                      as price_category,
     case coicop
-        when 'CP00' then 'All items'
+        when 'TOTAL' then 'All items'
         when 'CP01' then 'Food and non-alcoholic beverages'
         when 'CP04' then 'Housing, water, electricity, gas'
         when 'CP07' then 'Transport'

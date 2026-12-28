@@ -14,7 +14,7 @@ sources:
       - name: unemployment
         description: Unemployment rate by sex and age (une_rt_m) — monthly, seasonally adjusted.
       - name: hicp_inflation
-        description: HICP annual rate of change (prc_hicp_manr) — monthly inflation by category.
+        description: HICP annual rate of change (prc_hicp_minr, ECOICOP ver.2) — monthly inflation by category.
       - name: gov_deficit_debt
         description: Government deficit/surplus and debt (gov_10dd_edpt1) — annual.
       - name: consumer_confidence

@@ -7,7 +7,7 @@ and writes them as Parquet files into data/raw/eurostat/ for dbt to ingest.
 Datasets extracted:
   - nama_10_gdp       GDP and main components (annual, current prices & volumes)
   - une_rt_m           Unemployment rate by sex and age (monthly)
-  - prc_hicp_manr      HICP – annual rate of change (monthly)
+  - prc_hicp_minr      HICP (ECOICOP ver.2) – annual rate of change (monthly)
   - gov_10dd_edpt1     Government deficit/surplus, debt (annual)
   - ei_bsco_m          Consumer confidence indicator (monthly)
   - irt_st_m           Money market interest rates (monthly)
@@ -54,11 +54,15 @@ DATASETS = [
         },
     },
     {
-        "code": "prc_hicp_manr",
+        # prc_hicp_manr (ECOICOP ver.1) was frozen at 2025-12; prc_hicp_minr is the
+        # ECOICOP ver.2 successor. It mixes indices and rates, so unit is filtered to
+        # the annual rate of change, and the all-items code is TOTAL (was CP00).
+        "code": "prc_hicp_minr",
         "label": "hicp_inflation",
-        "description": "HICP — monthly annual rate of change (inflation)",
+        "description": "HICP (ECOICOP ver.2) — monthly annual rate of change (inflation)",
         "params": {
-            "coicop": ["CP00", "CP01", "CP04", "CP07", "NRG"],
+            "unit": ["RCH_A"],
+            "coicop18": ["TOTAL", "CP01", "CP04", "CP07", "NRG"],
         },
     },
     {

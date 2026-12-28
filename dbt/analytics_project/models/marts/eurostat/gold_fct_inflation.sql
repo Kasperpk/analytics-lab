@@ -4,7 +4,7 @@
 select
     country_code,
     month,
-    max(case when price_category = 'CP00' then inflation_rate_pct end) as headline_inflation_pct,
+    max(case when price_category = 'TOTAL' then inflation_rate_pct end) as headline_inflation_pct,
     max(case when price_category = 'CP01' then inflation_rate_pct end) as food_inflation_pct,
     max(case when price_category = 'CP04' then inflation_rate_pct end) as housing_inflation_pct,
     max(case when price_category = 'CP07' then inflation_rate_pct end) as transport_inflation_pct,

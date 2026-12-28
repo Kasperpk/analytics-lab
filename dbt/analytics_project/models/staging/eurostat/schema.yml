@@ -48,7 +48,7 @@ models:
         tests:
           - not_null
       - name: price_category
-        description: "COICOP code: CP00 (all items), CP01 (food), CP04 (housing), CP07 (transport), NRG (energy)."
+        description: "ECOICOP ver.2 code: TOTAL (all items), CP01 (food), CP04 (housing), CP07 (transport), NRG (energy)."
       - name: inflation_rate_pct
         description: Annual rate of change, percentage.
 
