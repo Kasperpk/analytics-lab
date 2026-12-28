@@ -73,12 +73,6 @@ Eurostat JSON API
    Parquet files     DuckDB       DuckDB        DuckDB
 ```
 
-### Other Pipelines
-
-```bash
-uv run pipeline ecommerce   # build e-commerce star schema (requires data in data/raw/dt=*)
-uv run pipeline all          # run every pipeline
-```
 
 On Mac/Linux you can also use Make:
 
@@ -136,8 +130,6 @@ From repository root:
 
 ```bash
 uv run pipeline eurostat     # Eurostat macro-analytics
-uv run pipeline ecommerce   # E-commerce star schema
-uv run pipeline all          # Everything
 ```
 
 Or directly with dbt:
